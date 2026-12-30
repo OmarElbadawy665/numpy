@@ -460,6 +460,21 @@ class TestArray2String:
             "[ 'xxxxx']"
         )
 
+    def test_empty_element_repr(self):
+        class EmptyRepr:
+            def __repr__(self):
+                return ""
+
+        arr = np.array([EmptyRepr(), None], dtype=object)
+        assert_equal(repr(arr), "array([, None], dtype=object)")
+        assert_equal(str(arr), "[ None]")
+
+        arr = np.arange(2)
+        assert_equal(
+            np.array2string(arr, formatter={"all": lambda x: ""}),
+            "[ ]",
+        )
+
     def test_multiline_repr(self):
         class MultiLine:
             def __repr__(self):
